@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const sharedMetadata: Metadata = {
     title: "OCEAN - Personality Test",
-    description: "Reveal your dominant traits with the OCEAN Big 5 test.",
+    description: "A Big Five test built on IPIP items. 40 or 140 questions, scored in your browser.",
     keywords: [
         "Giffari Zakawaly",
         "OCEAN",
@@ -22,11 +22,10 @@ export const sharedMetadata: Metadata = {
     creator: "Giffari Zakawaly",
     metadataBase: new URL("https://ocean.giffariz.com"),
     robots: { index: true, follow: true },
-    icons: { icon: "/favicon.ico" },
     openGraph: {
         title: "OCEAN - Personality Test",
         description:
-            "Reveal your dominant traits with the OCEAN Big 5 test.",
+            "A Big Five test built on IPIP items. 40 or 140 questions, scored in your browser.",
         url: "https://ocean.giffariz.com",
         siteName: "OCEAN - Personality Test",
         images: [
@@ -44,7 +43,7 @@ export const sharedMetadata: Metadata = {
         card: "summary_large_image",
         title: "OCEAN - Personality Test",
         description:
-            "Reveal your dominant traits with the OCEAN Big 5 test.",
+            "A Big Five test built on IPIP items. 40 or 140 questions, scored in your browser.",
         images: ["/og.webp"],
     },
 };
