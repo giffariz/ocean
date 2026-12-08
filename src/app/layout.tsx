@@ -1,28 +1,49 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import {
-  ColorSchemeScript,
-  mantineHtmlProps,
-  MantineProvider,
-} from "@mantine/core";
-import { LanguageProvider } from "@/context/LanguageContext";
-import PageTransition from "@/components/Loader/PageTransition";
+  Anton,
+  Bowlby_One,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+  Unbounded,
+} from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
-import "@mantine/core/styles.css";
-import '@mantine/charts/styles.css';
 import { sharedMetadata } from "./metadata";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
+  variable: "--font-sans",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const anton = Anton({
   subsets: ["latin"],
+  weight: "400",
+  variable: "--font-anton",
 });
 
-export const metadata = sharedMetadata;
+const bowlbyOne = Bowlby_One({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-bowlby",
+});
+
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  variable: "--font-unbounded",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+});
+
+export const metadata: Metadata = sharedMetadata;
+
+export const viewport: Viewport = {
+  themeColor: "#141518",
+  colorScheme: "dark",
+  viewportFit: "cover",
+};
 
 export default function RootLayout({
   children,
@@ -30,31 +51,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" {...mantineHtmlProps}>
-      <head>
-        <ColorSchemeScript
-          nonce="8IBTHwOdqNKAWeKl7plt8g=="
-          defaultColorScheme="dark"
-          forceColorScheme="dark"
-        />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable}`}
-        style={{ backgroundColor: "#1f1f1f" }}
-      >
-        <MantineProvider
-          withGlobalClasses
-          withCssVariables
-          defaultColorScheme="dark"
-          forceColorScheme="dark"
-        >
-          <PageTransition>
-            <LanguageProvider>
-              {children}
-              <Analytics />
-            </LanguageProvider>
-          </PageTransition>
-        </MantineProvider>
+    <html
+      lang="id"
+      className={`${plusJakartaSans.variable} ${anton.variable} ${bowlbyOne.variable} ${unbounded.variable} ${jetbrainsMono.variable} scroll-smooth`}
+    >
+      <body className="min-h-screen antialiased flex flex-col bg-[#141518] text-[#F4F4F5] font-sans selection:bg-[#E5B869] selection:text-[#17181B]">
+        {children}
+        <Analytics />
       </body>
     </html>
   );
