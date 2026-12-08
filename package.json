@@ -14,11 +14,14 @@
     "@vercel/analytics": "^1.5.0",
     "lucide-react": "^0.553.0",
     "motion": "^12.43.0",
-    "next": "15.3.4",
+    "next": "15.5.29",
     "next-sitemap": "^4.2.3",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwindcss": "^4.3.5"
+  },
+  "overrides": {
+    "postcss": "$postcss"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
@@ -26,8 +29,9 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "15.3.4",
+    "eslint-config-next": "15.5.29",
     "postcss": "^8.5.6",
     "typescript": "^5"
-  }
+  },
+  "next": null
 }
